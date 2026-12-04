@@ -38,7 +38,7 @@
 <main class="main">
 <header class="top"><div><div class="eyebrow">WELCOME TO YOUR UNIVERSE</div><h1 id="greeting">سلام، محمد طاها 👋</h1></div><div class="top-actions"><div class="date-chip" id="today"></div><div class="avatar">MT</div></div></header>
 <section class="page active" id="home">
-<div class="hero"><div class="hero-content"><div class="eyebrow">MAMD / NEXUS 01</div><h2>ایده‌هات رو به واقعیت تبدیل کن.</h2><p>اینجا مرکز فرماندهی توئه؛ از برنامه‌نویسی و ساخت پروژه تا درس، بازی و مدیریت دنیای ابری. قدم بعدی رو انتخاب کن.</p><button class="primary" onclick="showPage('dev')">رفتن به فضای توسعه <span>←</span></button></div></div>
+<div class="hero"><div class="hero-content"><div class="eyebrow">MAMD / NEXUS 01</div><h2>ایده‌هات رو به واقعیت تبدیل کن.</h2><p>اینجا مرکز فرماندهی توئه؛ از برنامه‌نویسی و ساخت پروژه تا درس، بازی و مدیریت دنیای ابری. قدم بعدی رو انتخاب کن.</p><button class="primary" onclick="showPage('dev')">رفتن به فضای توسعه <span>←</span></button></div><div class="nexus-orb" aria-hidden="true"><div class="orb-core"></div><div class="orb-ring"></div><div class="orb-ring two"></div><div class="orb-ring three"></div><div class="orb-dot"></div></div></div>
 <div class="stats">
 <div class="card"><div class="stat-top"><span>پروژه‌های ثبت‌شده</span><span class="stat-icon">⌘</span></div><div class="stat-value">06</div><div class="stat-note">در فضای کاری MAMD</div></div>
 <div class="card"><div class="stat-top"><span>حوزه‌های فعالیت</span><span class="stat-icon">◈</span></div><div class="stat-value">04</div><div class="stat-note">Study · Dev · Gaming · Cloud</div></div>
@@ -82,7 +82,7 @@ function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show
 
 let focusSeconds=25*60,focusInterval=null;
 function paintFocus(){const m=String(Math.floor(focusSeconds/60)).padStart(2,'0');const s=String(focusSeconds%60).padStart(2,'0');$('#focusClock').textContent=m+':'+s}
-$('#focusStart').addEventListener('click',()=>{if(focusInterval){clearInterval(focusInterval);focusInterval=null;$('#focusStart').textContent='ادامه تمرکز';$('#focusState').textContent='توقف موقت؛ هر وقت آماده‌ای ادامه بده.';return}$('#focusStart').textContent='توقف';$('#focusState').textContent='در حال تمرکز؛ اعلان‌ها رو کنار بگذار.';focusInterval=setInterval(()=>{focusSeconds--;paintFocus();if(focusSeconds<=0){clearInterval(focusInterval);focusInterval=null;$('#focusStart').textContent='شروع دوباره';$('#focusState').textContent='آفرین! یک جلسه تمرکز کامل شد. حالا ۵ دقیقه استراحت کن.';notify('جلسه تمرکز تمام شد؛ وقت استراحته!')}},1000)});
+$('#focusStart').addEventListener('click',()=>{if(focusInterval){clearInterval(focusInterval);focusInterval=null;$('#focusStart').textContent='ادامه تمرکز';$('#focusState').textContent='توقف موقت؛ هر وقت آماده‌ای ادامه بده.';return}if(focusSeconds<=0)focusSeconds=25*60;$('#focusStart').textContent='توقف';$('#focusState').textContent='در حال تمرکز؛ اعلان‌ها رو کنار بگذار.';focusInterval=setInterval(()=>{focusSeconds--;paintFocus();if(focusSeconds<=0){clearInterval(focusInterval);focusInterval=null;$('#focusStart').textContent='شروع دوباره';$('#focusState').textContent='آفرین! یک جلسه تمرکز کامل شد. حالا ۵ دقیقه استراحت کن.';notify('جلسه تمرکز تمام شد؛ وقت استراحته!')}},1000)});
 $('#focusReset').addEventListener('click',()=>{clearInterval(focusInterval);focusInterval=null;focusSeconds=25*60;paintFocus();$('#focusStart').textContent='شروع تمرکز';$('#focusState').textContent='تایمر بازنشانی شد.'});
 
 renderTasks();
